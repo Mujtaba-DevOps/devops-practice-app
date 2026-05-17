@@ -1,0 +1,30 @@
+pipeline{
+    agent { label "jack" }
+    
+    stages{
+        
+        stage ("Code"){
+            steps{
+            echo "This is Cloning the code" 
+            git url: "https://github.com/Mujtaba-DevOps/devops-practice-app", branch: "main"
+        }
+        }
+        stage ("Build"){
+            steps{
+            echo "This is Building the code" 
+            sh "docker build -t devops-practice-app:latest ."
+        }
+        }
+        stage ("Test"){
+            steps{
+            echo "This is Testing the code" 
+        }
+        }
+        stage ("Deploy"){
+            steps{
+            echo "This is Deploying the code" 
+            sh "docker run -d -p 5000:5000 devops-practice-app:latest"
+        }
+        }
+    }
+}
